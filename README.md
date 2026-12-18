@@ -17,17 +17,17 @@ New images are deployed to Docker Hub twice per month.
 ### Example uses ###
 Display PHP version in the terminal
 ```
-docker run milejko/php:8.5-cli -v
+docker run milejko/php:8.6-cli -v
 ```
 Execute composer command (version info)
 ```
-docker run milejko/php:8.5-cli composer -V
+docker run milejko/php:8.6-cli composer -V
 ```
 
 Show phpinfo() using built-in PHP server
 `Dockerfile`
 ```
-FROM milejko/php:8.5-cli
+FROM milejko/php:8.6-cli
 RUN echo "<?php phpinfo();" > /var/www/html/index.php
 EXPOSE 8080
 CMD [ "php", "-S", "0.0.0.0:8080" ]
@@ -42,7 +42,7 @@ docker run --publish 127.0.0.1:8080:8080 phpinfo-http
 Show phpinfo() using Apache server
 `Dockerfile`
 ```
-FROM milejko/php:8.5-apache
+FROM milejko/php:8.6-apache
 RUN echo "<?php phpinfo();" > /var/www/html/index.php
 ```
 
@@ -58,6 +58,6 @@ For further details, instructions and more examples, visit our Docker hub: [http
 
 OS choice: Debian Trixie (Slim), Debian Bookworm (Slim), Ubuntu Noble, Ubuntu Jammy, Alpine<br>
 Image variants: CLI, PHP-FPM, Apache<br>
-Supported PHP versions: 8.2, 8.3, 8.4, 8.5<br>
-Legacy PHP versions: 7.4, 8.1<br>
+Supported PHP versions: 8.3, 8.4, 8.5, 8.6 (Alpine: up to 8.5; 8.6 is not yet available in Alpine repositories)<br>
+Legacy PHP versions: 7.4, 8.1, 8.2<br>
 Platforms: linux/amd64, linux/arm64, linux/arm/v7

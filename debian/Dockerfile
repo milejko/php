@@ -5,7 +5,7 @@
 ###################
 FROM debian:trixie-slim AS cli
 
-ARG PHP_VERSION=8.5 \
+ARG PHP_VERSION=8.6 \
 	DEBIAN_FRONTEND=noninteractive
 
 ENV WORKDIR=/var/www/html \
