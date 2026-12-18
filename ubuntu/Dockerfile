@@ -50,14 +50,19 @@ RUN set -eux; \
 		zip \
 		unzip \
 		curl \
-		gnupg \
 		ca-certificates \
 		gettext-base \
 	; \
-	# Retrieve deb.sury.org certificates and make it visible for APT
-	gpg --keyserver keyserver.ubuntu.com --recv-keys 71DAEAAB4AD4CAB6 4F4EA0AAE5267A6C; \
-	gpg --output /etc/apt/trusted.gpg.d/deb-sury-php.gpg --export; \
-	echo "deb https://ppa.setup-php.com/ondrej/php/ubuntu/ ${OS_VERSION} main" > /etc/apt/sources.list.d/ondrey-php-ubuntu-${OS_VERSION}.list ; \
+	curl -fsSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb; \
+	dpkg -i /tmp/debsuryorg-archive-keyring.deb; \
+	rm /tmp/debsuryorg-archive-keyring.deb; \
+	printf '%s\n' \
+		'Types: deb' \
+		'URIs: https://packages.sury.org/php/' \
+		"Suites: ${OS_VERSION}" \
+		'Components: main' \
+		'Signed-By: /usr/share/keyrings/debsuryorg-archive-keyring.gpg' \
+		> /etc/apt/sources.list.d/php.sources; \
 	apt-get update; \
 	apt-get install -yq --no-install-recommends \
 		php${PHP_VERSION}-amqp \
@@ -86,7 +91,6 @@ RUN set -eux; \
 	mv composer.phar /usr/bin/composer; \
 	rm composer-setup.php; \
 	apt-get purge --autoremove -yq \
-		gnupg \
 		perl; \
 	apt-get clean; \
 	rm -rf /var/lib/apt/lists /var/cache/apt/archives
