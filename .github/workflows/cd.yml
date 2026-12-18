@@ -11,7 +11,7 @@ on:
 
 env:
   latest_os_version: 'trixie'
-  latest_php_version: '8.5'
+  latest_php_version: '8.6'
   latest_image_target: 'cli'
 
 jobs:
@@ -26,17 +26,19 @@ jobs:
           {base: 'alpine', version: '3.22', label: 'alpine'}, 
           {base: 'alpine', version: '3.24', label: 'alpine'}
         ]
-        php-version: ['8.2', '8.3', '8.4', '8.5']
+        php-version: ['8.3', '8.4', '8.5', '8.6']
         target: ['cli', 'fpm', 'apache']
         exclude:
         - os: {base: 'alpine', version: '3.22', label: 'alpine'}
           php-version: '8.4'
         - os: {base: 'alpine', version: '3.22', label: 'alpine'}
           php-version: '8.5'
-        - os: {base: 'alpine', version: '3.24', label: 'alpine'}
-          php-version: '8.2'
+        - os: {base: 'alpine', version: '3.22', label: 'alpine'}
+          php-version: '8.6'
         - os: {base: 'alpine', version: '3.24', label: 'alpine'}
           php-version: '8.3'
+        - os: {base: 'alpine', version: '3.24', label: 'alpine'}
+          php-version: '8.6'
       fail-fast: false
     runs-on: ubuntu-latest
 
@@ -97,7 +99,7 @@ jobs:
       uses: docker/metadata-action@v6
       with:
         images: ${{ secrets.DOCKERHUB_USERNAME }}/php
-        # sample tag output: 8.5-cli, 8.5, latest, cli, 8.5.1-cli, 8.5.1-cli-20230712, 8.5.1
+        # sample tag output: 8.6-cli, 8.6, latest, cli, 8.6.1-cli, 8.6.1-cli-20230712, 8.6.1
         tags: |
           type=raw,value=${{ matrix.php-version }}-${{ matrix.target }},enable=${{ env.latest_os_version == matrix.os.version }}
           type=raw,value=${{ matrix.php-version }},enable=${{ env.latest_image_target == matrix.target && env.latest_os_version == matrix.os.version }}
